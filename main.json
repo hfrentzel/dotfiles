@@ -83,7 +83,7 @@
         },
         "zoxide": {
             "type": "exe",
-            "version": "0.10.0",
+            "version": "0.11.0",
             "installers": ["bh"],
             "source_repo": "https://github.com/ajeetdsouza/zoxide"
         },
@@ -93,7 +93,7 @@
         },
         "delta": {
             "type": "exe",
-            "version": "0.20.1",
+            "version": "0.23.0",
             "installers": ["bh"],
             "homepage": "https://dandavison.github.io/delta/",
             "source_repo": "https://github.com/dandavison/delta"
@@ -106,7 +106,7 @@
         "ripgrep": {
             "type": "exe",
             "command_name": "rg",
-            "version": "15.2.0",
+            "version": "16.0.0",
             "installers": ["bh"],
             "source_repo": "https://github.com/BurntSushi/ripgrep"
         },
@@ -117,7 +117,7 @@
         },
         "bat": {
             "type": "exe",
-            "version": "0.26.1",
+            "version": "0.27.0",
             "installers": ["bh"],
             "source_repo": "https://github.com/sharkdp/bat"
         },
