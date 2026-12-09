@@ -90,3 +90,6 @@
 [submodule "vim/nvim/pack/backend-tmux"]
 	path = vim/nvim/pack/backend-tmux
 	url = https://github.com/smart-splits-nvim/backend-tmux
+[submodule "vim/nvim/pack/backend-wezterm"]
+	path = vim/nvim/pack/backend-wezterm
+	url = https://github.com/smart-splits-nvim/backend-wezterm

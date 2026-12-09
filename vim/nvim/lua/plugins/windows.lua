@@ -25,12 +25,13 @@ return {
         dev = true,
         dependencies = {
             { 'backend-tmux', dev = true, main = 'smart-splits-backend-tmux' },
+            { 'backend-wezterm', dev = true, main = 'smart-splits-backend-wezterm' },
         },
         config = function()
             local splits = require('smart-splits')
             splits.setup({
                 move = { at_edge = 'stop' },
-                mux = { backend = 'smart-splits-backend-tmux' },
+                mux = { backend = {'smart-splits-backend-wezterm', 'smart-splits-backend-tmux'} },
             })
 
             if vim.trim((vim.env.TERM_PROGRAM or ''):lower()) == 'wezterm' then

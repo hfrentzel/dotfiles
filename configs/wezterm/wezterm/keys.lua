@@ -2,7 +2,6 @@ local wezterm = require('wezterm')
 local launchers = require('launchers')
 local config = {}
 
-
 config.leader = { key = ' ', mods = 'CTRL' }
 config.wsl_domains = launchers.wsl_domains
 
@@ -16,22 +15,24 @@ config.keys = {
     { key = '\\', mods = 'LEADER', action = wezterm.action.SplitHorizontal },
     { key = '-', mods = 'LEADER', action = wezterm.action.SplitVertical },
     { key = '8', mods = 'CTRL', action = wezterm.action.RotatePanes('Clockwise') },
-    { key = '7', mods = 'CTRL', action = wezterm.action.PaneSelect(
-        {mode = 'SwapWithActiveKeepFocus' }) },
+    {
+        key = '7',
+        mods = 'CTRL',
+        action = wezterm.action.PaneSelect({ mode = 'SwapWithActiveKeepFocus' }),
+    },
 
     -- Tab Management
     { key = 'c', mods = 'LEADER', action = wezterm.action.SpawnTab('CurrentPaneDomain') },
     { key = '0', mods = 'CTRL', action = wezterm.action.ActivateTabRelative(1) },
     { key = '9', mods = 'CTRL', action = wezterm.action.ActivateTabRelative(-1) },
-    { key = 's', mods = 'LEADER', action = wezterm.action.ShowLauncherArgs({flags = 'WORKSPACES'})},
-    { key = 'w', mods = 'ALT', action = launchers.workspace_launcher},
-    { key = 't', mods = 'ALT', action = launchers.tab_launcher}
+    {
+        key = 's',
+        mods = 'LEADER',
+        action = wezterm.action.ShowLauncherArgs({ flags = 'WORKSPACES' }),
+    },
+    { key = 'w', mods = 'ALT', action = launchers.workspace_launcher },
+    { key = 't', mods = 'ALT', action = launchers.tab_launcher },
 }
-
-local splits = require('splits')
-for _,v in ipairs(splits.keys) do
-    table.insert(config.keys, v)
-end
 
 -- Copy Mode bindings
 local copy_mode = wezterm.gui.default_key_tables().copy_mode
@@ -77,5 +78,18 @@ end
 config.key_tables = {
     copy_mode = copy_mode,
 }
+
+-- Smart splits integration - Pane navigation and resizing
+local ok, smart_splits = pcall(require, 'smart-splits-backend')
+if ok then
+    smart_splits.apply_to_config(config, {
+        direction_keys = { 'h', 'j', 'k', 'l' },
+        modifiers = {
+            move = 'CTRL',
+            resize = 'META',
+        },
+        at_edge = 'stop',
+    })
+end
 
 return config
