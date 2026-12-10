@@ -80,6 +80,9 @@ config.key_tables = {
 }
 
 -- Smart splits integration - Pane navigation and resizing
+local sspath = wezterm.config_dir .. '/smart-splits-backend/?.lua'
+package.path = package.path .. ';' .. sspath
+
 local ok, smart_splits = pcall(require, 'smart-splits-backend')
 if ok then
     smart_splits.apply_to_config(config, {
