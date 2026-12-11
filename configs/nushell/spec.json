@@ -2,7 +2,7 @@
     "nushell": {
         "type": "exe",
         "command_name": "nu",
-        "version": "0.104.0",
+        "version": "0.117.0",
         "installers": ["bh"],
         "source_repo": "https://github.com/nushell/nushell"
     },

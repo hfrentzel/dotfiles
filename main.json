@@ -159,7 +159,7 @@
         "javascript": "languages/javascript/spec.json",
         "jira": "specs/jira.json",
         "lua": "languages/lua/spec.json",
-        "nushell": "configs/nushell/nushell.json",
+        "nushell": "configs/nushell/spec.json",
         "go": "languages/go.json",
         "python": "languages/python/spec.json",
         "rust": "languages/rust/spec.json",

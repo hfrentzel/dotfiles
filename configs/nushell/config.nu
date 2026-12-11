@@ -7,21 +7,24 @@ alias :q = exit
 
 $env.config.shell_integration.osc133 = false
 $env.config.table.mode = "none"
+$env.config.status_line.enable = false
+
+$env.config.history.file_format = "sqlite"
+$env.config.history.isolation = true
+$env.config.history.path = $nu.home-dir + "/.local/share/nu/"
 
 if $nu.os-info.name == 'windows' {
     $env.XDG_CONFIG_HOME = $env.USERPROFILE + "/AppData/Roaming"
-    $env.CARGO_HOME = $env.USERPROFILE + "/.local/share/cargo"
-    $env.RUSTUP_HOME = $env.USERPROFILE + "/.local/share/rustup"
 } else {
     $env.XDG_CONFIG_HOME = $env.HOME + "/.config"
-    $env.CARGO_HOME = $env.HOME + "/.local/share/cargo"
-    $env.RUSTUP_HOME = $env.HOME + "/.local/share/rustup"
 }
 $env.RIPGREP_CONFIG_PATH = $env.XDG_CONFIG_HOME + "/ripgrep/config"
 $env.PYTHONSTARTUP = $env.XDG_CONFIG_HOME + "/python/startup.py"
 $env.FZF_DEFAULT_OPTS = "--height 20% --layout=reverse"
+$env.CARGO_HOME = $nu.home-dir + "/.local/share/cargo"
+$env.RUSTUP_HOME = $nu.home-dir + "/.local/share/rustup"
 
-$env.config.keybindings = [
+$env.config.keybindings ++= [
     {
         name: insert_last_token
         modifier: alt
