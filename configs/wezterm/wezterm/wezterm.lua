@@ -5,7 +5,7 @@ config.harfbuzz_features = { 'calt = 0', 'clig = 0', 'liga = 0' }
 config.window_padding = { bottom = 0 }
 
 if wezterm.target_triple:find("windows") ~= nil then
-    config.default_prog = { os.getenv('USERPROFILE') .. '/AppData/Local/Programs/nu/bin/nu.exe' }
+    config.default_prog = { os.getenv('USERPROFILE') .. '/.local/bin/nu.exe' }
 end
 
 local key_config = require('keys')
